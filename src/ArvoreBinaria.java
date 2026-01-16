@@ -32,24 +32,28 @@ public class ArvoreBinaria {
 
         } else if(numero < this.raiz) { //Esquerda
             if(this.galhoEsquerda.raiz == null)
-                this.galhoEsquerda.raiz = numero;
+                this.galhoEsquerda = new ArvoreBinaria(numero);
             else
                 this.galhoEsquerda.inserirNumero(numero);
 
-        } else if(numero > this.raiz) { //Direita
+        } else { //(numero > this.raiz) ---> Direita
             if(this.galhoDireita.raiz == null)
-                this.galhoDireita.raiz = numero;
+                this.galhoDireita = new ArvoreBinaria(numero);
             else
                 this.galhoDireita.inserirNumero(numero);
         }
 
-        //A altura da árvore é a maior altura entre os galhos da direita e da esquerda
-        this.altura = 1 + Math.max(this.getAltura(this.galhoEsquerda), this.getAltura(this.galhoDireita));
+        //A altura da árvore é 1 + a maior altura entre os galhos da direita e da esquerda
+        this.altura = 1 + Math.max(this.calcularAltura(this.galhoEsquerda), this.calcularAltura(this.galhoDireita));
     }
 
-    public int getAltura(ArvoreBinaria galho) {
+    public int calcularAltura(ArvoreBinaria galho) {
         //Se o galho é uma folha, retorna altura 0, senão, retorna a altura do galho
         return (galho == null || galho.raiz == null) ? 0 : galho.altura;
+    }
+
+    public int getAltura() {
+        return this.altura;
     }
 
     public void imprimirEmOrdem() {
